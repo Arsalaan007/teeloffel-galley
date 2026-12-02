@@ -134,13 +134,16 @@ img { display: block; max-width: 100%; }
   display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 1;
   background: var(--black); color: var(--silver);
   padding: clamp(84px, 12vh, 108px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) calc(clamp(16px, 3vh, 28px) + env(safe-area-inset-bottom));
-  /* if a very short screen still scrolls, content fades out under the top bar instead of sliding behind the logo */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 70px, #000 84px); mask-image: linear-gradient(to bottom, transparent 0, transparent 70px, #000 84px);
+
   clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease), visibility 0s .7s; visibility: hidden;
   overflow-y: auto; overscroll-behavior: contain;
 }
 .nav.open .menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .7s var(--ease); }
-.nav.open { color: var(--silver); background: transparent; border-color: transparent; }
+.nav.open { color: var(--silver); background: var(--black); border-color: transparent; }
+/* solid black top bar while the menu is open: logo + Close always visible, and anything
+   that scrolls inside the menu fades out beneath it instead of showing through */
+.nav.open .nav__in::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 96px; background: linear-gradient(var(--black) 72%, transparent); z-index: 2; pointer-events: none; }
+.nav__brand, .nav__toggle { z-index: 3; }
 
 .nav__links { list-style: none; border-top: 1px solid rgba(199,199,199,.18); }
 .nav__links li { clip-path: inset(0 0 0 -24px); border-bottom: 1px solid rgba(199,199,199,.18); } /* clips the slide-up, but lets the current-page dot sit in the margin */
