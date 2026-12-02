@@ -71,8 +71,8 @@ img { display: block; max-width: 100%; }
 
 /* ---------------- Logo (artwork used as a mask, so it takes the text colour) ---------------- */
 .lm, .lw { display: block; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
-.lm { --src: url("/logo-mark.png"); aspect-ratio: 480 / 430; }
-.lw { --src: url("/logo-word.png"); aspect-ratio: 900 / 187; }
+.lm { --src: var(--logo-mark); aspect-ratio: 480 / 430; }
+.lw { --src: var(--logo-word); aspect-ratio: 900 / 187; }
 
 /* ---------------- Preloader ---------------- */
 .preloader {

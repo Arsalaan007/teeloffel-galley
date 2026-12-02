@@ -8,6 +8,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/content";
+import { asset } from "@/lib/base";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.teeloffelgalley.com"),
@@ -17,10 +18,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.name} — ${site.tagline}`,
     description: "Restaurant consultation, private dining and catering by Chef Jasirah Dalvi.",
-    images: ["/images/chef-hazelnut.jpg"],
+    images: [asset("/images/chef-hazelnut.jpg")],
     type: "website",
   },
-  icons: { icon: "/icon.png", apple: "/icon.png" },
+  icons: { icon: asset("/icon.png"), apple: asset("/icon.png") },
 };
 
 export const viewport: Viewport = { themeColor: "#000000" };
@@ -34,13 +35,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        <link rel="preload" as="image" href="/logo-mark.png" />
-        <link rel="preload" as="image" href="/logo-word.png" />
+        <link rel="preload" as="image" href={asset("/logo-mark.png")} />
+        <link rel="preload" as="image" href={asset("/logo-word.png")} />
         <noscript>
           <style>{`.preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}.hero .line>span{transform:none!important}`}</style>
         </noscript>
       </head>
-      <body>
+      <body
+        style={{
+          // logo artwork for the CSS masks (.lm / .lw) — set here so it respects the base path
+          ["--logo-mark" as string]: `url("${asset("/logo-mark.png")}")`,
+          ["--logo-word" as string]: `url("${asset("/logo-word.png")}")`,
+        }}
+      >
         <Preloader />
         <Nav />
         <main>{children}</main>

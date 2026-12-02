@@ -1,8 +1,8 @@
 # Teeloffel Galley — Next.js site
 
 Multi-page Next.js 16 (App Router) site for Chef Jasirah Dalvi's Teeloffel Galley.
-Every page is statically pre-rendered; fonts are self-hosted; images are served
-as AVIF/WebP at the right size by `next/image`.
+Every page is statically pre-rendered; fonts are self-hosted; photos are
+pre-compressed (all under 300 KB) and lazy-loaded.
 
 ## Run
 
@@ -12,7 +12,19 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
-Deploys to Vercel with zero config.
+## Hosting — GitHub Pages
+
+Live at **https://arsalaan007.github.io/teeloffel-galley/**
+
+Every push to `main` rebuilds and publishes the site automatically
+(`.github/workflows/deploy.yml`, watch it under the repo's **Actions** tab).
+The site is exported as static files (`output: "export"` in `next.config.ts`)
+and served under `/teeloffel-galley`, which the workflow passes in as
+`NEXT_PUBLIC_BASE_PATH`. Use `asset("/path")` from `lib/base.ts` for any new
+file in `public/` so it keeps working under that path.
+
+**Custom domain later** (e.g. teeloffelgalley.com): repo Settings → Pages →
+Custom domain, then remove the `NEXT_PUBLIC_BASE_PATH` line from the workflow.
 
 ## Pages
 

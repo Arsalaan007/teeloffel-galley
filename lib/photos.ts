@@ -1,8 +1,10 @@
+import { BASE } from "@/lib/base";
+
 export type Photo = { src: string; alt: string; w: number; h: number; cat: string };
 
 export const categories = ["Plates", "Desserts & Pastry", "Catering & Events", "The Chef"] as const;
 
-export const photos: Photo[] = [
+const raw: Photo[] = [
   { src: "/images/chef-event.jpg", alt: "Chef Jasirah Dalvi styling a bread display at an evening event", w: 1019, h: 1280, cat: "The Chef" },
   { src: "/images/chef-award.jpg", alt: "Chef Jasirah Dalvi at the Food Connoisseurs India Awards, West India Edition", w: 960, h: 1280, cat: "The Chef" },
   { src: "/images/chef-plating.jpg", alt: "Chef Jasirah Dalvi finishing a cake at a private dining table", w: 576, h: 768, cat: "The Chef" },
@@ -75,8 +77,10 @@ export const photos: Photo[] = [
   { src: "/images/rose-chai.jpg", alt: "Rose chai", w: 675, h: 1200, cat: "Plates" },
 ];
 
+export const photos: Photo[] = raw.map((p) => ({ ...p, src: BASE + p.src }));
+
 export const photo = (name: string): Photo => {
-  const p = photos.find((x) => x.src === `/images/${name}.jpg`);
+  const p = photos.find((x) => x.src.endsWith(`/images/${name}.jpg`));
   if (!p) throw new Error(`Missing photo: ${name}`);
   return p;
 };

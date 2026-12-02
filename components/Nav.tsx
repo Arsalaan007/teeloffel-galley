@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/content";
+import { asset } from "@/lib/base";
 
 export default function Nav() {
   const path = usePathname();
@@ -48,7 +49,7 @@ export default function Nav() {
           {/* top of the menu on phones, beside the links on tablet/desktop; loads on first open */}
           <figure className="menu__img" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/orange-galette.jpg" alt="" loading="lazy" decoding="async" />
+            <img src={asset("/images/orange-galette.jpg")} alt="" loading="lazy" decoding="async" />
           </figure>
           <div className="menu__foot">
             <div className="menu__cta">
