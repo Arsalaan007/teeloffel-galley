@@ -90,11 +90,11 @@ export type Feature = { outlet: string; title: string; text: string; img: string
 
 export const features: Feature[] = [
   { outlet: "Economic Times", href: "https://hospitality.economictimes.indiatimes.com/news/restaurants/affagato-launches-in-khar-mumbai/102267718", img: "croissant-gelato", title: "Bread, coffee & gelato", text: "A 600 sq ft gelataria built around three elements — bread, coffee and gelato." },
-  { outlet: "Mint Lounge", img: "bicolour-croissant", title: "The rise of laminated pastry", text: "How flaky, buttery laminated pastries overtook the humble layer cake." },
+  { outlet: "Mint Lounge", href: "https://lifestyle.livemint.com/food/discover/croissant-trends-laminated-pastries-111690611518050.html", img: "bicolour-croissant", title: "The rise of laminated pastry", text: "How flaky, buttery laminated pastries overtook the humble layer cake." },
   { outlet: "Indian Community Cook Book Project", href: "https://communitycookbooks.wixsite.com/website/post/hyderabadi-haleem", img: "hyderabadi-haleem", title: "Hyderabadi Haleem", text: "A contributed recipe to the Indian Community Cook Book Project." },
   { outlet: "FEA Magazines", href: "https://www.feamag.com/barley-recipe/", img: "salmon-bowl", title: "Cooking with Barley", text: "A magazine feature on cooking with barley." },
   { outlet: "Tourism Quest", href: "https://tourismquest.com/2023/07/28/for-the-love-of-coffee-gelato/", img: "chocolate-croissant", title: "Bread, coffee & gelato", text: "The 600 sq ft gelataria serving bread, coffee and gelato." },
-  { outlet: "World of Hospitality", href: "https://worldofhospitality.in/for-the-love-of-coffee-gelato/", img: "affogato-croissant", title: "Affogato arrives in Khar", text: "A new upscale gelateria in Khar, Mumbai, named after the Italian affogato al caffè." },
+  { outlet: "World of Hospitality", img: "affogato-croissant", title: "Affogato arrives in Khar", text: "A new upscale gelateria in Khar, Mumbai, named after the Italian affogato al caffè." },
   { outlet: "Hotelier India", href: "https://www.hotelierindia.com/fb/mumbai-welcomes-affogato-a-new-upscale-gelateria", img: "cookie-stack", title: "Mumbai welcomes Affogato", text: "A pet-friendly 600 sq ft gelateria seating up to 25 guests." },
   { outlet: "Food, Drinks & Innovations", href: "https://fooddrinkinnovations.com/news-pr/for-the-love-of-coffee-gelato/", img: "pear-tart", title: "Affogato, Khar", text: "Inside Mumbai's newest upscale gelateria." },
   { outlet: "IFEA", href: "https://www.feamag.com/recipe/", img: "khao-suey", title: "Regional Recipe", text: "Chef Jasirah Dalvi on travel, social media and learning hospitality around the world." },
