@@ -211,7 +211,7 @@ img { display: block; max-width: 100%; }
 .hero__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: end; }
 .hero__eyebrow { margin-bottom: 18px; }
 .hero__title { font-family: var(--serif); font-weight: 300; font-size: clamp(64px, 12.5vw, 210px); line-height: 0.86; letter-spacing: -0.045em; }
-.hero__title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.hero__title .line { display: block; overflow: hidden; padding: 0 0.08em 0.24em; margin: 0 -0.08em -0.16em; } /* room for the tails of g / y and the italic overhang, without changing line spacing */
 .hero__title .line > span { display: inline-block; transform: translateY(110%); transition: transform 1.2s var(--ease); }
 .hero__title .line:nth-child(2) > span { transition-delay: .1s; }
 .hero__title em { font-style: italic; color: var(--green); }
