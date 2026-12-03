@@ -10,7 +10,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero eyebrow="Contact us" title={<>Pull up <em>a chair.</em></>} lead="Tell us about your café, your menu or your dinner party." />
-      <section className="section">
+      <section className="section white">
         <div className="wrap contact-grid">
           <div>
             <span className="eyebrow reveal">Call or write</span>
@@ -30,7 +30,7 @@ export default function ContactPage() {
               </li>
             </ul>
           </div>
-          <div className="reveal form-card">
+          <div className="reveal">
             <span className="eyebrow">Send an enquiry</span>
             <div style={{ marginTop: 28 }}><ContactForm /></div>
           </div>

@@ -403,9 +403,8 @@ a.feat__card:hover .feat__title { text-decoration: underline; text-underline-off
   background: transparent; border: 0; border-bottom: 1px solid var(--black); padding: 10px 0; border-radius: 0; outline: none;
 }
 .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--green); }
-/* enquiry form sits on a pure white card */
-.form-card { background: #ffffff; padding: clamp(24px, 4vw, 48px); border-radius: 6px; }
-@media (max-width: 860px) { .form-card { margin: 0 calc(-1 * var(--pad) / 2); } }
+/* pure white section (Contact: details + enquiry form) */
+.white { background: #ffffff; color: var(--black); }
 /* iPhone centres date values — keep it aligned with the other fields */
 .form input[type="date"] { text-align: left; -webkit-appearance: none; appearance: none; min-height: 46px; }
 .form input[type="date"]::-webkit-date-and-time-value { text-align: left; }
