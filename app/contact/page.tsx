@@ -30,7 +30,7 @@ export default function ContactPage() {
               </li>
             </ul>
           </div>
-          <div className="reveal">
+          <div className="reveal form-card">
             <span className="eyebrow">Send an enquiry</span>
             <div style={{ marginTop: 28 }}><ContactForm /></div>
           </div>

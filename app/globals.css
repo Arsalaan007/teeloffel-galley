@@ -381,7 +381,7 @@ a.feat__card:hover .feat__title { text-decoration: underline; text-underline-off
 .quote { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(36px, 5.4vw, 80px); line-height: 1.05; letter-spacing: -0.02em; max-width: 18ch; }
 .facts { list-style: none; border-top: 1px solid var(--black); }
 .facts li { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--black); }
-.facts li span:first-child { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--grey); font-weight: 600; padding-top: 4px; }
+.facts li > span:first-child { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; color: var(--grey); font-weight: 600; padding-top: 4px; }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } .facts li { grid-template-columns: 1fr; gap: 6px; } }
 
 /* about imagery */
@@ -403,6 +403,12 @@ a.feat__card:hover .feat__title { text-decoration: underline; text-underline-off
   background: transparent; border: 0; border-bottom: 1px solid var(--black); padding: 10px 0; border-radius: 0; outline: none;
 }
 .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--green); }
+/* enquiry form sits on a pure white card */
+.form-card { background: #ffffff; padding: clamp(24px, 4vw, 48px); border-radius: 6px; }
+@media (max-width: 860px) { .form-card { margin: 0 calc(-1 * var(--pad) / 2); } }
+/* iPhone centres date values — keep it aligned with the other fields */
+.form input[type="date"] { text-align: left; -webkit-appearance: none; appearance: none; min-height: 46px; }
+.form input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .form textarea { resize: vertical; min-height: 110px; }
 .form .btn { justify-self: start; margin-top: 10px; }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
