@@ -41,6 +41,7 @@ export default function Preloader() {
         });
 
     let out: gsap.core.Timeline | undefined;
+    const toGreen = gsap.utils.interpolate("#ffffff", "#30574e");
     const tl = gsap
       .timeline({
         // never exit before the page itself has loaded
@@ -60,6 +61,9 @@ export default function Preloader() {
             gsap.set(q(".preloader__mark .fill"), { clipPath: `inset(${100 - state.v}% 0 0 0)` });
             gsap.set(q(".preloader__word .fill"), { clipPath: `inset(0 ${100 - state.v}% 0 0)` });
             gsap.set(q(".preloader__bar"), { scaleX: state.v / 100 });
+            // pretzel + line start white and turn the site green (#30574E) exactly at 100
+            const tint = toGreen(state.v / 100);
+            gsap.set(q(".preloader__mark .fill, .preloader__bar"), { backgroundColor: tint });
           },
         },
         "<"
