@@ -142,6 +142,13 @@ export default function Timeline() {
                 </div>
               </li>
             ))}
+            <li>
+              <div className="bl__row">
+                <span className="bl__no">{pad(brands.length + 1)}</span>
+                <span className="bl__name">And Many More</span>
+                <span className="lm bl__mark" aria-hidden="true" />
+              </div>
+            </li>
           </ol>
         </div>
       </div>
