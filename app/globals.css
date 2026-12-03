@@ -161,6 +161,8 @@ img { display: block; max-width: 100%; }
 
 .menu__foot { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2.2vh, 20px) 16px; margin-top: auto; padding-top: clamp(16px, 3vh, 36px); opacity: 0; transform: translateY(16px); transition: opacity .6s .42s, transform .6s .42s var(--ease); }
 .nav.open .menu__foot { opacity: 1; transform: none; }
+/* hours + follow centred, each under its button */
+.menu__foot > div:not(.menu__cta) { text-align: center; }
 .menu__foot h5 { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--grey); margin-bottom: 8px; }
 .menu__foot p, .menu__foot a { font-size: 15px; line-height: 1.6; display: block; }
 .menu__foot .menu__cta { grid-column: 1 / -1; display: flex; gap: 10px; }
