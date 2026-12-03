@@ -63,7 +63,7 @@ export default function Preloader() {
             gsap.set(q(".preloader__bar"), { scaleX: state.v / 100 });
             // pretzel + line start white and turn the site green (#30574E) exactly at 100
             const tint = toGreen(state.v / 100);
-            gsap.set(q(".preloader__mark .fill, .preloader__bar"), { backgroundColor: tint });
+            gsap.set(q(".preloader__mark .fill, .preloader__word .fill, .preloader__bar"), { backgroundColor: tint });
           },
         },
         "<"
