@@ -18,7 +18,7 @@ export default function Footer() {
             <ul>
               <li><a href={`tel:+91${site.phone}`}>+91 {site.phone}</a></li>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li style={{ color: "var(--grey)" }}><Hours /></li>
+              <li><Hours /></li>
             </ul>
           </div>
           <div>
