@@ -76,7 +76,7 @@ img { display: block; max-width: 100%; }
 
 /* ---------------- Preloader ---------------- */
 .preloader {
-  position: fixed; inset: 0; z-index: 100; background: var(--black); color: var(--silver);
+  position: fixed; inset: 0; z-index: 100; background: var(--black); color: #ffffff; /* pure white logo, count and caption for legibility */
   display: grid; place-items: center;
 }
 .preloader__logo { width: clamp(200px, 24vw, 300px); display: grid; gap: clamp(14px, 2vw, 22px); justify-items: center; }
@@ -84,7 +84,7 @@ img { display: block; max-width: 100%; }
 .preloader__mark { width: 74%; }
 .preloader__mark > *, .preloader__word > * { width: 100%; }
 .preloader__mark > :last-child, .preloader__word > :last-child { position: absolute; inset: 0; }
-.ghost { opacity: 0.14; }
+.ghost { opacity: 0.2; }
 .preloader__mark .fill { clip-path: inset(100% 0 0 0); }
 .preloader__word .fill { clip-path: inset(0 100% 0 0); }
 .preloader__count {
@@ -94,10 +94,12 @@ img { display: block; max-width: 100%; }
 }
 .preloader__name {
   position: absolute; left: var(--pad); bottom: var(--pad); font-size: 12px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey);
+  letter-spacing: 0.22em; text-transform: uppercase; color: #ffffff;
 }
 @media (max-width: 600px) { .preloader__name { bottom: auto; top: calc(var(--pad) + 8px); } }
-.preloader__bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--green); transform-origin: left; transform: scaleX(0); }
+/* progress line under the logo: faint white track, solid white fill that draws with the count */
+.preloader__track { display: block; width: 100%; height: 2px; margin-top: clamp(6px, 1vw, 10px); background: rgba(255,255,255,.2); border-radius: 2px; overflow: hidden; }
+.preloader__bar { display: block; height: 100%; width: 100%; background: #ffffff; transform-origin: left; transform: scaleX(0); }
 
 /* ---------------- Nav ---------------- */
 .nav {

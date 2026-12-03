@@ -75,10 +75,10 @@ export default function Preloader() {
       <div className="preloader__logo">
         <div className="preloader__mark"><span className="lm ghost" /><span className="lm fill" /></div>
         <div className="preloader__word"><span className="lw ghost" /><span className="lw fill" /></div>
+        <span className="preloader__track"><span className="preloader__bar" /></span>
       </div>
       <span className="preloader__name">Teeloffel Galley — the teaspoon kitchen</span>
       <span className="preloader__count">000</span>
-      <span className="preloader__bar" />
     </div>
   );
 }
