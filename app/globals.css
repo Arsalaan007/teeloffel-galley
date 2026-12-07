@@ -296,7 +296,8 @@ html.ready .hero__img img { transform: none; }
 .collab__list li:nth-child(2) span { transition-delay: .08s; } .collab__list li:nth-child(3) span { transition-delay: .16s; } .collab__list li:nth-child(4) span { transition-delay: .24s; }
 
 /* brands: full list, always readable; the row at the middle of the screen lights up */
-.brands { padding: clamp(60px, 9vw, 120px) 0 0; }
+.brands { padding: 0; } /* sits straight after the journey */
+.brands + .wrap .collab { border-top: 0; } /* the brands list's last line already separates Freelance */
 .brands__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; padding-top: clamp(60px, 9vw, 120px); border-top: 1px solid rgba(0,0,0,.15); }
 .brands__count { font-family: var(--serif); font-weight: 300; font-size: clamp(18px, 1.6vw, 22px); color: var(--grey); }
 .brands__count b { font-weight: 300; color: var(--green); font-size: 2.4em; letter-spacing: -0.03em; margin-right: 6px; vertical-align: -0.12em; }
@@ -436,6 +437,10 @@ a.feat__card:hover .feat__title { text-decoration: underline; text-underline-off
 /* ---------------- CTA + Footer ---------------- */
 .cta { text-align: center; }
 .cta .h2 { margin: 20px auto 40px; max-width: 14ch; }
+/* home: shorter, sleeker version under the banner */
+.section.cta--sleek { padding: clamp(48px, 6vw, 80px) 0; }
+.cta--sleek .h2 { font-size: clamp(26px, 3.4vw, 48px); line-height: 1.05; margin: 14px auto 26px; max-width: 22ch; }
+.cta--sleek .btn { padding: 13px 22px; font-size: 13px; }
 .footer { padding: clamp(64px, 8vw, 100px) 0 32px; color: #ffffff; } /* every piece of footer text in pure white for legibility */
 .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
 .nw { white-space: nowrap; }

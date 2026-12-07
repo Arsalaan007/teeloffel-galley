@@ -3,7 +3,7 @@ import Hours from "@/components/Hours";
 import Link from "next/link";
 import Timeline from "@/components/Timeline";
 import Parallax from "@/components/Parallax";
-import { CTA, FeatureGrid, PhotoStrip, ServiceList } from "@/components/Sections";
+import { CTA, FeatureGrid, PhotoStrip } from "@/components/Sections";
 import { site } from "@/lib/content";
 import { photo } from "@/lib/photos";
 
@@ -38,22 +38,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2 — Timeline */}
+      {/* 2 — Let's talk food (compact) */}
+      <CTA sleek />
+
+      {/* 3 — From the pass */}
+      <PhotoStrip />
+
+      {/* 4–5 — Journey, then brands worked with */}
       <Timeline />
 
-      {/* 3 — Services */}
-      <section className="section green" id="services">
-        <div className="wrap">
-          <span className="eyebrow reveal">Our services</span>
-          <h2 className="h2 reveal">What we <em>cook up.</em></h2>
-          <ServiceList />
-          <div className="section-foot reveal">
-            <Link href="/services" className="btn">All services <span>→</span></Link>
-          </div>
-        </div>
-      </section>
 
-      {/* 4 — Features */}
+      {/* Features */}
       <section className="section" id="features">
         <div className="wrap">
           <span className="eyebrow reveal">Features</span>
@@ -65,8 +60,6 @@ export default function Home() {
         </div>
       </section>
 
-      <PhotoStrip />
-      <CTA />
     </>
   );
 }

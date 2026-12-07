@@ -101,7 +101,8 @@ export function PhotoStrip() {
           <ul className="strip__row" key={k} aria-hidden={k === 1}>
             {list.map((p) => (
               <li key={p.src + k}>
-                <Image src={p.src} alt={k ? "" : p.alt} width={p.w} height={p.h} sizes="300px" />
+                {/* small 560px copies, fetched straight away (not lazily) so the strip is ready before you reach it */}
+                <Image src={p.src.replace("/images/", "/images/strip/")} alt={k ? "" : p.alt} width={p.w} height={p.h} sizes="300px" loading="eager" />
               </li>
             ))}
           </ul>
@@ -112,9 +113,9 @@ export function PhotoStrip() {
 }
 
 /* ---------- Closing call to action ---------- */
-export function CTA() {
+export function CTA({ sleek = false }: { sleek?: boolean }) {
   return (
-    <section className="section cta green">
+    <section className={`section cta green${sleek ? " cta--sleek" : ""}`}>
       <div className="wrap">
         <span className="eyebrow reveal">Let&apos;s talk food</span>
         <h2 className="h2 reveal">Planning a menu, a café or a dinner party?</h2>

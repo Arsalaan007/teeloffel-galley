@@ -104,23 +104,6 @@ export default function Timeline() {
         </ol>
       </div>
 
-      <div className="wrap">
-        <div className="collab">
-          <div className="collab__head">
-            <div>
-              <span className="eyebrow reveal">Freelance</span>
-              <h2 className="h2 reveal">Cooked <em>alongside.</em></h2>
-            </div>
-          </div>
-          <ul className="collab__list">
-            {freelance.map((f, i) => (
-              <li key={f}><span>{f}<small>{pad(i + 1)}</small></span></li>
-            ))}
-          </ul>
-        </div>
-
-      </div>
-
       <div className="brands">
         <div className="wrap">
           <div className="brands__head">
@@ -151,6 +134,23 @@ export default function Timeline() {
             </li>
           </ol>
         </div>
+      </div>
+
+      <div className="wrap">
+        <div className="collab">
+          <div className="collab__head">
+            <div>
+              <span className="eyebrow reveal">Freelance</span>
+              <h2 className="h2 reveal">Cooked <em>alongside.</em></h2>
+            </div>
+          </div>
+          <ul className="collab__list">
+            {freelance.map((f, i) => (
+              <li key={f}><span>{f}<small>{pad(i + 1)}</small></span></li>
+            ))}
+          </ul>
+        </div>
+
       </div>
     </section>
   );
