@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/content";
 import { asset } from "@/lib/base";
+import MenuFloat from "./MenuFloat";
 
 export default function Nav() {
   const path = usePathname();
@@ -36,6 +37,7 @@ export default function Nav() {
         </Link>
 
         <nav className="menu" id="menu" aria-label="Main">
+          <MenuFloat />
           <ul className="nav__links">
             {nav.map((n) => (
               <li key={n.href}>

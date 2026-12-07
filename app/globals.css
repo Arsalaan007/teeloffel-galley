@@ -188,6 +188,23 @@ img { display: block; max-width: 100%; }
 .nav.open .menu__img { opacity: 1; transform: none; }
 @media (max-width: 860px) and (max-height: 600px) { .menu__img { display: none; } }
 
+/* floating food line-drawings drifting behind the open menu */
+.menu > :not(.menu__float) { position: relative; z-index: 1; }
+.menu__float { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; color: rgba(199,199,199,.38); opacity: 0; transition: opacity .3s; }
+.nav.open .menu__float { opacity: 1; transition: opacity 1.2s .45s; }
+.menu__float .ff { position: absolute; left: 0; top: var(--y); width: var(--s); animation: ff-drift var(--d) linear var(--dl) infinite paused; }
+.menu__float .ff.rev { animation-direction: reverse; }
+.menu__float .ff span { display: block; animation: ff-bob var(--b) ease-in-out infinite paused; }
+.nav.open .menu__float .ff, .nav.open .menu__float .ff span { animation-play-state: running; }
+.menu__float svg { display: block; width: 100%; height: auto; overflow: visible; }
+.menu__float .g { stroke: #30574e; }
+.menu__float .f { fill: rgba(102,102,102,.22); }
+.menu__float .d { fill: currentColor; stroke: none; }
+@keyframes ff-drift { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes ff-bob { 0%, 100% { transform: translateY(0) rotate(-9deg); } 50% { transform: translateY(-18px) rotate(9deg); } }
+@media (max-width: 860px) { .menu__float .ff { width: calc(var(--s) * .72); } }
+@media (prefers-reduced-motion: reduce) { .menu__float { display: none; } }
+
 /* tablet + desktop: two columns — big links left, contact right */
 @media (min-width: 861px) {
   .menu { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); grid-template-rows: 1fr auto; column-gap: clamp(48px, 7vw, 120px); row-gap: 32px; padding-top: 120px; padding-bottom: 56px; }
