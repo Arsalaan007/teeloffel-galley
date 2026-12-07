@@ -298,6 +298,8 @@ html.ready .hero__img img { transform: none; }
 /* brands: full list, always readable; the row at the middle of the screen lights up */
 .brands { padding: 0; } /* sits straight after the journey */
 .brands + .wrap .collab { border-top: 0; } /* the brands list's last line already separates Freelance */
+.brands + .wrap .collab { padding-bottom: 0; }            /* Freelance now ends the journey block */
+.journey + .section { padding-top: 0; } /* In the press follows on the same background: keep the usual rhythm, not a double gap */
 .brands__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; padding-top: clamp(60px, 9vw, 120px); border-top: 1px solid rgba(0,0,0,.15); }
 .brands__count { font-family: var(--serif); font-weight: 300; font-size: clamp(18px, 1.6vw, 22px); color: var(--grey); }
 .brands__count b { font-weight: 300; color: var(--green); font-size: 2.4em; letter-spacing: -0.03em; margin-right: 6px; vertical-align: -0.12em; }
