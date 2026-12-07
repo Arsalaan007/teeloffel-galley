@@ -17,7 +17,7 @@ export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: Rea
 }
 
 /* ---------- Services ---------- */
-const serviceImg = ["javaphile-toast", "grazing-table"];
+const serviceImg = ["roast-chicken", "grazing-table"];
 
 export function ServiceList({ withImages = true }: { withImages?: boolean }) {
   return (
